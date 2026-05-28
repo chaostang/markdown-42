@@ -36,13 +36,13 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.activate = activate;
 exports.deactivate = deactivate;
 const vscode = __importStar(require("vscode"));
-const MarkscapeEditor_1 = require("./editor/MarkscapeEditor");
+const Markdown42Editor_1 = require("./editor/Markdown42Editor");
 const OutlineProvider_1 = require("./outline/OutlineProvider");
 let outlineProvider;
 function activate(context) {
     outlineProvider = new OutlineProvider_1.OutlineProvider();
     // Register the custom text editor provider
-    const editorProvider = vscode.window.registerCustomEditorProvider(MarkscapeEditor_1.MarkscapeEditor.viewType, new MarkscapeEditor_1.MarkscapeEditor(context, outlineProvider), {
+    const editorProvider = vscode.window.registerCustomEditorProvider(Markdown42Editor_1.Markdown42Editor.viewType, new Markdown42Editor_1.Markdown42Editor(context, outlineProvider), {
         webviewOptions: {
             // Retain webview state when hidden (prevents full re-render on tab switch)
             retainContextWhenHidden: true,
@@ -50,30 +50,30 @@ function activate(context) {
         supportsMultipleEditorsPerDocument: false,
     });
     // Register the Document Outline tree view
-    const treeView = vscode.window.createTreeView('markscapeOutline', {
+    const treeView = vscode.window.createTreeView('markdown42Outline', {
         treeDataProvider: outlineProvider,
         showCollapseAll: false,
     });
     // Commands
-    const toggleSourceCmd = vscode.commands.registerCommand('markscape.toggleSource', () => {
+    const toggleSourceCmd = vscode.commands.registerCommand('markdown42.toggleSource', () => {
         // This command is handled inside the webview via keyboard shortcut.
         // The keybinding sends the command to the active editor's webview.
         // The webview listens for it via the VS Code extension messaging.
-        vscode.commands.executeCommand('markscape.toggleSource.internal');
+        vscode.commands.executeCommand('markdown42.toggleSource.internal');
     });
-    const openInMarkscapeCmd = vscode.commands.registerCommand('markscape.openInMarkscape', async () => {
+    const openInMarkdown42Cmd = vscode.commands.registerCommand('markdown42.openInMarkdown42', async () => {
         const editor = vscode.window.activeTextEditor;
         if (editor?.document.languageId === 'markdown') {
-            await vscode.commands.executeCommand('vscode.openWith', editor.document.uri, MarkscapeEditor_1.MarkscapeEditor.viewType);
+            await vscode.commands.executeCommand('vscode.openWith', editor.document.uri, Markdown42Editor_1.Markdown42Editor.viewType);
         }
     });
-    const refreshOutlineCmd = vscode.commands.registerCommand('markscape.refreshOutline', () => {
+    const refreshOutlineCmd = vscode.commands.registerCommand('markdown42.refreshOutline', () => {
         outlineProvider?.clear();
     });
-    const scrollToLineCmd = vscode.commands.registerCommand('markscape.scrollToLine', (_line) => {
+    const scrollToLineCmd = vscode.commands.registerCommand('markdown42.scrollToLine', (_line) => {
         // Handled by the webview — this command is invoked from outline click
     });
-    context.subscriptions.push(editorProvider, treeView, toggleSourceCmd, openInMarkscapeCmd, refreshOutlineCmd, scrollToLineCmd, outlineProvider);
+    context.subscriptions.push(editorProvider, treeView, toggleSourceCmd, openInMarkdown42Cmd, refreshOutlineCmd, scrollToLineCmd, outlineProvider);
 }
 function deactivate() {
     outlineProvider?.dispose();

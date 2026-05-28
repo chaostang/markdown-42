@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { Markdown42Editor } from './editor/MarkscapeEditor';
+import { Markdown42Editor } from './editor/Markdown42Editor';
 import { OutlineProvider } from './outline/OutlineProvider';
 import { DocumentModel } from './editor/DocumentModel';
 

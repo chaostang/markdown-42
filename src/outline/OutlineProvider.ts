@@ -52,7 +52,7 @@ export class OutlineProvider
     return this._headings.map(
       h =>
         new HeadingTreeItem(h, {
-          command: 'markscape.scrollToLine',
+          command: 'markdown42.scrollToLine',
           title: 'Scroll to heading',
           arguments: [h.line],
         })

@@ -57,7 +57,7 @@ const Markdown42Editor = (() => {
     });
 
     const testRequire = Module.createRequire(__filename);
-    return testRequire('../../src/editor/MarkscapeEditor').Markdown42Editor as typeof import('../../src/editor/MarkscapeEditor').Markdown42Editor;
+    return testRequire('../../src/editor/Markdown42Editor').Markdown42Editor as typeof import('../../src/editor/Markdown42Editor').Markdown42Editor;
   } finally {
     Object.defineProperty(moduleWithLoad, '_load', {
       value: originalLoad,
@@ -95,7 +95,7 @@ function buildHtml(configOverrides: Record<string, unknown> = {}): string {
   return buildHtmlMethod.buildHtml(makeWebview(), configOverrides);
 }
 
-suite('MarkscapeEditor edit echo suppression', () => {
+suite('Markdown42Editor edit echo suppression', () => {
   /**
    * When the webview sends an 'edit' message, the host applies it via
    * WorkspaceEdit. This fires onDidChangeTextDocument. Without the
@@ -143,7 +143,7 @@ suite('MarkscapeEditor edit echo suppression', () => {
       },
     };
 
-    // Reload MarkscapeEditor with the test stub
+    // Reload Markdown42Editor with the test stub
     const TestEditor = (() => {
       try {
         Object.defineProperty(moduleWithLoad, '_load', {
@@ -157,7 +157,7 @@ suite('MarkscapeEditor edit echo suppression', () => {
         // Clear cached modules so we get fresh loads with our stub
         const testRequire = Module.createRequire(__filename);
         for (const mod of [
-          '../../src/editor/MarkscapeEditor',
+          '../../src/editor/Markdown42Editor',
           '../../src/editor/DocumentModel',
           '../../src/settings/config',
           '../../src/outline/OutlineProvider',
@@ -167,7 +167,7 @@ suite('MarkscapeEditor edit echo suppression', () => {
             delete require.cache[testRequire.resolve(mod)];
           } catch { /* module may not be cached yet */ }
         }
-        return testRequire('../../src/editor/MarkscapeEditor').Markdown42Editor;
+        return testRequire('../../src/editor/Markdown42Editor').Markdown42Editor;
       } finally {
         Object.defineProperty(moduleWithLoad, '_load', {
           value: originalLoad,
@@ -233,7 +233,7 @@ suite('MarkscapeEditor edit echo suppression', () => {
   });
 });
 
-suite('MarkscapeEditor read-only (original side of diff)', () => {
+suite('Markdown42Editor read-only (original side of diff)', () => {
   /**
    * When the document scheme is not 'file' (e.g. git://), the host must:
    * 1. Set readOnly:true in the webview config
@@ -271,7 +271,7 @@ suite('MarkscapeEditor read-only (original side of diff)', () => {
         });
         const testRequire = Module.createRequire(__filename);
         for (const mod of [
-          '../../src/editor/MarkscapeEditor',
+          '../../src/editor/Markdown42Editor',
           '../../src/editor/DocumentModel',
           '../../src/settings/config',
           '../../src/outline/OutlineProvider',
@@ -279,7 +279,7 @@ suite('MarkscapeEditor read-only (original side of diff)', () => {
         ]) {
           try { delete require.cache[testRequire.resolve(mod)]; } catch { /* ok */ }
         }
-        return testRequire('../../src/editor/MarkscapeEditor').Markdown42Editor;
+        return testRequire('../../src/editor/Markdown42Editor').Markdown42Editor;
       } finally {
         Object.defineProperty(moduleWithLoad, '_load', {
           value: originalLoad,
@@ -358,7 +358,7 @@ suite('MarkscapeEditor read-only (original side of diff)', () => {
         });
         const testRequire = Module.createRequire(__filename);
         for (const mod of [
-          '../../src/editor/MarkscapeEditor',
+          '../../src/editor/Markdown42Editor',
           '../../src/editor/DocumentModel',
           '../../src/settings/config',
           '../../src/outline/OutlineProvider',
@@ -366,7 +366,7 @@ suite('MarkscapeEditor read-only (original side of diff)', () => {
         ]) {
           try { delete require.cache[testRequire.resolve(mod)]; } catch { /* ok */ }
         }
-        return testRequire('../../src/editor/MarkscapeEditor').Markdown42Editor;
+        return testRequire('../../src/editor/Markdown42Editor').Markdown42Editor;
       } finally {
         Object.defineProperty(moduleWithLoad, '_load', {
           value: originalLoad,
@@ -442,7 +442,7 @@ suite('MarkscapeEditor read-only (original side of diff)', () => {
         });
         const testRequire = Module.createRequire(__filename);
         for (const mod of [
-          '../../src/editor/MarkscapeEditor',
+          '../../src/editor/Markdown42Editor',
           '../../src/editor/DocumentModel',
           '../../src/settings/config',
           '../../src/outline/OutlineProvider',
@@ -450,7 +450,7 @@ suite('MarkscapeEditor read-only (original side of diff)', () => {
         ]) {
           try { delete require.cache[testRequire.resolve(mod)]; } catch { /* ok */ }
         }
-        return testRequire('../../src/editor/MarkscapeEditor').Markdown42Editor;
+        return testRequire('../../src/editor/Markdown42Editor').Markdown42Editor;
       } finally {
         Object.defineProperty(moduleWithLoad, '_load', {
           value: originalLoad,
@@ -530,7 +530,7 @@ suite('MarkscapeEditor read-only (original side of diff)', () => {
         });
         const testRequire = Module.createRequire(__filename);
         for (const mod of [
-          '../../src/editor/MarkscapeEditor',
+          '../../src/editor/Markdown42Editor',
           '../../src/editor/DocumentModel',
           '../../src/settings/config',
           '../../src/outline/OutlineProvider',
@@ -538,7 +538,7 @@ suite('MarkscapeEditor read-only (original side of diff)', () => {
         ]) {
           try { delete require.cache[testRequire.resolve(mod)]; } catch { /* ok */ }
         }
-        return testRequire('../../src/editor/MarkscapeEditor').Markdown42Editor;
+        return testRequire('../../src/editor/Markdown42Editor').Markdown42Editor;
       } finally {
         Object.defineProperty(moduleWithLoad, '_load', {
           value: originalLoad,
@@ -592,7 +592,7 @@ suite('MarkscapeEditor read-only (original side of diff)', () => {
   });
 });
 
-suite('MarkscapeEditor buildHtml read-only guards', () => {
+suite('Markdown42Editor buildHtml read-only guards', () => {
   test('readOnly:true adds read-only class to <body>', () => {
     const html = buildHtml({ readOnly: true });
     assert.match(html, /<body class="read-only">/, 'body must have read-only class');
@@ -626,7 +626,7 @@ suite('MarkscapeEditor buildHtml read-only guards', () => {
   });
 });
 
-suite('MarkscapeEditor buildHtml tab bar', () => {
+suite('Markdown42Editor buildHtml tab bar', () => {
   test('tab bar contains Preview and Source buttons', () => {
     const html = buildHtml();
     assert.ok(html.includes('id="tab-preview"'), html);

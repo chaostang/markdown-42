@@ -14,8 +14,8 @@
 
 **Files:**
 - Modify: `src/editor/MessageBus.ts`
-- Modify: `src/editor/MarkscapeEditor.ts`
-- Test: `test/suite/markscapeEditor.test.ts`
+- Modify: `src/editor/Markdown42Editor.ts`
+- Test: `test/suite/markdown42Editor.test.ts`
 
 - [ ] **Step 1: Add scroll-sync message types in `src/editor/MessageBus.ts`**
 
@@ -41,9 +41,9 @@ export type WebviewToHost =
 
 Keep the existing message names untouched and only add the two new cases.
 
-- [ ] **Step 2: Add panel pairing storage in `src/editor/MarkscapeEditor.ts`**
+- [ ] **Step 2: Add panel pairing storage in `src/editor/Markdown42Editor.ts`**
 
-Near the top of `src/editor/MarkscapeEditor.ts`, add a module-local registry that can pair live panels by document URI:
+Near the top of `src/editor/Markdown42Editor.ts`, add a module-local registry that can pair live panels by document URI:
 
 ```typescript
 const liveEditorsByDocument = new Map<string, Set<vscode.WebviewPanel>>();
@@ -75,7 +75,7 @@ function getPairedPanels(
 
 This keeps the first implementation focused: any same-document sibling panel can receive forwarded scroll updates.
 
-- [ ] **Step 3: Register, forward, and unregister scroll-sync participants in `src/editor/MarkscapeEditor.ts`**
+- [ ] **Step 3: Register, forward, and unregister scroll-sync participants in `src/editor/Markdown42Editor.ts`**
 
 Inside `resolveCustomTextEditor()`, add the registration and new message handling:
 
@@ -100,7 +100,7 @@ unregisterLiveEditor(documentKey, webviewPanel);
 
 Do not change the existing edit/save/config logic in this task.
 
-- [ ] **Step 4: Add a targeted host regression test in `test/suite/markscapeEditor.test.ts`**
+- [ ] **Step 4: Add a targeted host regression test in `test/suite/markdown42Editor.test.ts`**
 
 Append a narrow unit test that exercises the forwarding branch by stubbing two panels for the same document key and asserting the peer receives `{ type: 'pairedScroll', ratio: 0.5 }`.
 
@@ -133,17 +133,17 @@ Run:
 
 ```bash
 npm run compile:test
-npx mocha --ui tdd "out-test/test/suite/markscapeEditor.test.js" --timeout 10000
+npx mocha --ui tdd "out-test/test/suite/markdown42Editor.test.js" --timeout 10000
 ```
 
-Expected: the new forwarding test passes along with the existing `markscapeEditor` tests.
+Expected: the new forwarding test passes along with the existing `markdown42Editor` tests.
 
 - [ ] **Step 6: Commit the host-side message and pairing groundwork**
 
 Run:
 
 ```bash
-git add src/editor/MessageBus.ts src/editor/MarkscapeEditor.ts test/suite/markscapeEditor.test.ts
+git add src/editor/MessageBus.ts src/editor/Markdown42Editor.ts test/suite/markdown42Editor.test.ts
 git commit -m "feat: add host diff scroll sync forwarding"
 ```
 
@@ -152,11 +152,11 @@ git commit -m "feat: add host diff scroll sync forwarding"
 ### Task 2: Replace the floating save button with a toolbar sync control
 
 **Files:**
-- Modify: `src/editor/MarkscapeEditor.ts`
+- Modify: `src/editor/Markdown42Editor.ts`
 - Modify: `media/editor.css`
-- Test: `test/suite/markscapeEditor.test.ts`
+- Test: `test/suite/markdown42Editor.test.ts`
 
-- [ ] **Step 1: Update the webview HTML in `src/editor/MarkscapeEditor.ts`**
+- [ ] **Step 1: Update the webview HTML in `src/editor/Markdown42Editor.ts`**
 
 Replace the current top markup inside `buildHtml()` with a toolbar structure like this:
 
@@ -226,7 +226,7 @@ Remove the floating `#save-btn` styling block and add a compact toolbar treatmen
 
 Then add stateful selectors for `#sync-btn[data-state="syncing"]`, `#sync-btn[data-state="dirty"]`, and `#sync-btn[data-state="synced"]` using theme colors already present in the stylesheet.
 
-- [ ] **Step 3: Add a focused HTML regression test in `test/suite/markscapeEditor.test.ts`**
+- [ ] **Step 3: Add a focused HTML regression test in `test/suite/markdown42Editor.test.ts`**
 
 Append a test that asserts the new toolbar and sync button are present:
 
@@ -256,7 +256,7 @@ Run:
 
 ```bash
 npm run compile:test
-npx mocha --ui tdd "out-test/test/suite/markscapeEditor.test.js" --timeout 10000
+npx mocha --ui tdd "out-test/test/suite/markdown42Editor.test.js" --timeout 10000
 ```
 
 Expected: the toolbar HTML tests all pass with the new structure.
@@ -266,7 +266,7 @@ Expected: the toolbar HTML tests all pass with the new structure.
 Run:
 
 ```bash
-git add src/editor/MarkscapeEditor.ts media/editor.css media/editor.js media/editor.js.map test/suite/markscapeEditor.test.ts
+git add src/editor/Markdown42Editor.ts media/editor.css media/editor.js media/editor.js.map test/suite/markdown42Editor.test.ts
 git commit -m "feat: move editor actions into top toolbar"
 ```
 
@@ -517,11 +517,11 @@ git commit -m "feat: sync scroll position across diff panes"
 
 **Files:**
 - Verify only: `src/editor/MessageBus.ts`
-- Verify only: `src/editor/MarkscapeEditor.ts`
+- Verify only: `src/editor/Markdown42Editor.ts`
 - Verify only: `src/settings/config.ts`
 - Verify only: `media/editor.ts`
 - Verify only: `media/editor.css`
-- Verify only: `test/suite/markscapeEditor.test.ts`
+- Verify only: `test/suite/markdown42Editor.test.ts`
 - Verify only: `test/suite/tabBar.test.ts`
 
 - [ ] **Step 1: Run the full webview and unit verification**

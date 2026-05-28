@@ -37,7 +37,7 @@ exports.getConfig = getConfig;
 exports.toWebviewConfig = toWebviewConfig;
 const vscode = __importStar(require("vscode"));
 function getConfig() {
-    const cfg = vscode.workspace.getConfiguration('markscape');
+    const cfg = vscode.workspace.getConfiguration('markdown42');
     return {
         defaultMode: cfg.get('defaultMode', 'preview'),
         fontSize: clamp(cfg.get('fontSize', 16), 10, 32),

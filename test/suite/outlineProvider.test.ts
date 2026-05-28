@@ -1,6 +1,59 @@
 import * as assert from 'assert';
+import * as Module from 'module';
 import * as sinon from 'sinon';
 import type { HeadingNode } from '../../src/editor/MessageBus';
+
+type ModuleLoad = (request: string, parent: unknown, isMain: boolean) => unknown;
+
+type ModuleWithLoad = typeof Module & {
+  _load: ModuleLoad;
+};
+
+const moduleWithLoad = Module.createRequire(__filename)('module') as ModuleWithLoad;
+const originalLoad = moduleWithLoad._load;
+
+function loadOutlineProvider(): typeof import('../../src/outline/OutlineProvider') {
+  const vscodeStub = {
+    EventEmitter: class {
+      event = () => undefined;
+      fire(): void {}
+      dispose(): void {}
+    },
+    TreeItem: class {
+      constructor(
+        public readonly label: string,
+        public readonly collapsibleState: unknown
+      ) {}
+    },
+    TreeItemCollapsibleState: { None: 0 },
+    ThemeIcon: class {
+      constructor(public readonly id: string) {}
+    },
+  };
+
+  try {
+    Object.defineProperty(moduleWithLoad, '_load', {
+      value: function patchedLoad(request: string, parent: unknown, isMain: boolean) {
+        if (request === 'vscode') {
+          return vscodeStub;
+        }
+        return originalLoad.call(this, request, parent, isMain);
+      },
+      writable: true,
+      configurable: true,
+    });
+
+    const testRequire = Module.createRequire(__filename);
+    delete require.cache[testRequire.resolve('../../src/outline/OutlineProvider')];
+    return testRequire('../../src/outline/OutlineProvider') as typeof import('../../src/outline/OutlineProvider');
+  } finally {
+    Object.defineProperty(moduleWithLoad, '_load', {
+      value: originalLoad,
+      writable: true,
+      configurable: true,
+    });
+  }
+}
 
 // Test the OutlineProvider's data logic without a live VS Code host.
 // We test the data transformation, not the TreeView rendering.
@@ -118,5 +171,21 @@ suite('OutlineProvider — data logic', () => {
       assert.ok(clearSpy.calledOnce);
       assert.strictEqual(_headings.length, 0);
     });
+  });
+
+  test('outline items invoke markdown42 scroll command', () => {
+    const { OutlineProvider } = loadOutlineProvider();
+    const provider = new OutlineProvider();
+
+    provider.refresh([
+      { level: 2, text: 'Target', line: 7, id: 'heading-7-0' },
+    ]);
+
+    const [item] = provider.getChildren();
+
+    assert.strictEqual(item.command?.command, 'markdown42.scrollToLine');
+    assert.deepStrictEqual(item.command?.arguments, [7]);
+
+    provider.dispose();
   });
 });

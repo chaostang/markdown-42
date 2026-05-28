@@ -1,4 +1,4 @@
-# Product Requirements Document: Markscape - Next-Gen Markdown Preview for VS Code
+# Product Requirements Document: Markdown42 - Next-Gen Markdown Preview for VS Code
 
 **Document Status:** Draft v1.0\
 **Target Release:** Q2 2025\
@@ -9,10 +9,10 @@
 
 ## 1. Executive Summary
 
-Markscape is a revolutionary VS Code extension that transforms markdown
+Markdown42 is a revolutionary VS Code extension that transforms markdown
 editing from a split-pane experience into a unified, WYSIWYG interface.
 By combining the best of Obsidian, Notion, and traditional markdown
-editors, Markspace addresses critical pain points in the current VS Code
+editors, Markdown42 addresses critical pain points in the current VS Code
 markdown ecosystem: tab clutter, poor navigation, rendering
 inconsistencies, and lack of knowledge graph integration.
 

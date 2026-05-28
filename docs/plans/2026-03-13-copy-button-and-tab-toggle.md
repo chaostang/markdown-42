@@ -4,7 +4,7 @@
 
 **Goal:** Add a copy-to-clipboard button on every rendered fenced code block, and a `[ Preview ] [ Source ]` tab bar at the top of the webview for file-level mode switching.
 
-**Architecture:** Both features live entirely in the webview layer (`media/`). The copy button is injected into `<pre>` elements inside `createBlockElement()` in `renderer.ts` after `innerHTML` is set. The tab bar is added to the webview HTML in `buildHtml()` in `MarkscapeEditor.ts`; tab switching wires into the existing `switchMode()` function in `editor.ts`. No new host↔webview messages are required for either feature.
+**Architecture:** Both features live entirely in the webview layer (`media/`). The copy button is injected into `<pre>` elements inside `createBlockElement()` in `renderer.ts` after `innerHTML` is set. The tab bar is added to the webview HTML in `buildHtml()` in `Markdown42Editor.ts`; tab switching wires into the existing `switchMode()` function in `editor.ts`. No new host↔webview messages are required for either feature.
 
 **Tech Stack:** TypeScript (webview, browser context), esbuild (bundler), CSS custom properties (VS Code theme tokens), mocha TDD tests.
 
@@ -15,21 +15,21 @@
 - `media/renderer.ts` — `createBlockElement()` at line 127 creates each block's `<div>`. After `div.innerHTML = block.html` (line 140), query the div for `<pre>` elements and inject copy buttons.
 - `media/editor.ts` — `switchMode()` at line 239 handles preview↔source transitions. Add `updateTabBar(mode)` call inside it. Add `initTabBar()` called at boot (bottom of file, before `vscode.postMessage({ type: 'ready' })`).
 - `media/editor.css` — `pre` already has `position: relative` (line 339) and a `::before` pseudo-element terminal chrome bar (lines 349–360). Position copy button absolutely at `top: 4px; right: var(--sp-4)` to sit in that chrome bar area.
-- `src/editor/MarkscapeEditor.ts` — `buildHtml()` at line 158 builds the webview HTML string. Add tab bar `<div>` above `<div id="content-wrapper">`.
+- `src/editor/Markdown42Editor.ts` — `buildHtml()` at line 158 builds the webview HTML string. Add tab bar `<div>` above `<div id="content-wrapper">`.
 - Test compile: `npm run compile:test` → `out-test/`
 - Run specific test: `npx mocha --ui tdd "out-test/test/suite/FILENAME.test.js" --timeout 10000`
 
 ---
 
-## Task 1: Tab bar HTML in MarkscapeEditor.ts
+## Task 1: Tab bar HTML in Markdown42Editor.ts
 
 **Files:**
-- Modify: `src/editor/MarkscapeEditor.ts`
-- Test: `test/suite/markscapeEditor.test.ts` (create new)
+- Modify: `src/editor/Markdown42Editor.ts`
+- Test: `test/suite/markdown42Editor.test.ts` (create new)
 
 ### Step 1: Write the failing test
 
-Create `test/suite/markscapeEditor.test.ts`:
+Create `test/suite/markdown42Editor.test.ts`:
 
 ```ts
 import * as assert from 'assert';
@@ -45,7 +45,7 @@ function buildTabBarHtml(): string {
     `</div>`;
 }
 
-suite('MarkscapeEditor — buildHtml tab bar', () => {
+suite('Markdown42Editor — buildHtml tab bar', () => {
   test('tab bar contains Preview and Source buttons', () => {
     const html = buildTabBarHtml();
     assert.ok(html.includes('id="tab-preview"'), html);
@@ -82,14 +82,14 @@ suite('MarkscapeEditor — buildHtml tab bar', () => {
 
 ```bash
 cd D:/wwwroot/VSCodeEXTN/MARKdownn42/markdown-42
-npm run compile:test && npx mocha --ui tdd "out-test/test/suite/markscapeEditor.test.js" --timeout 10000
+npm run compile:test && npx mocha --ui tdd "out-test/test/suite/markdown42Editor.test.js" --timeout 10000
 ```
 
 Expected: `Cannot find module` or compile error since file doesn't build yet — that's fine, the test logic is the spec.
 
 ### Step 3: Implement — add tab bar to buildHtml()
 
-In `src/editor/MarkscapeEditor.ts`, find the `buildHtml` method's `return` statement (line 173). Replace the `<body>` section:
+In `src/editor/Markdown42Editor.ts`, find the `buildHtml` method's `return` statement (line 173). Replace the `<body>` section:
 
 **Before:**
 ```ts
@@ -124,7 +124,7 @@ In `src/editor/MarkscapeEditor.ts`, find the `buildHtml` method's `return` state
 ### Step 4: Run to verify it passes
 
 ```bash
-npm run compile:test && npx mocha --ui tdd "out-test/test/suite/markscapeEditor.test.js" --timeout 10000
+npm run compile:test && npx mocha --ui tdd "out-test/test/suite/markdown42Editor.test.js" --timeout 10000
 ```
 
 Expected: `4 passing`
@@ -140,7 +140,7 @@ Expected: no errors.
 ### Step 6: Commit
 
 ```bash
-git add src/editor/MarkscapeEditor.ts test/suite/markscapeEditor.test.ts
+git add src/editor/Markdown42Editor.ts test/suite/markdown42Editor.test.ts
 git commit -m "feat: add preview/source tab bar HTML to webview"
 ```
 
@@ -706,7 +706,7 @@ npm run compile:test && npx mocha --ui tdd \
   "out-test/test/suite/blockParser.test.js" \
   "out-test/test/suite/fixtureHelper.test.js" \
   "out-test/test/suite/comprehensive.test.js" \
-  "out-test/test/suite/markscapeEditor.test.js" \
+  "out-test/test/suite/markdown42Editor.test.js" \
   "out-test/test/suite/tabBar.test.js" \
   "out-test/test/suite/renderer.test.js" \
   --timeout 10000

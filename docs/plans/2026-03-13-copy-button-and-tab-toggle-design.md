@@ -58,7 +58,7 @@ If `navigator.clipboard.writeText()` rejects (clipboard permission denied in web
 
 ### Architecture
 
-`buildHtml()` in `MarkscapeEditor.ts` adds a tab bar above `#content-wrapper`:
+`buildHtml()` in `Markdown42Editor.ts` adds a tab bar above `#content-wrapper`:
 
 ```html
 <div id="tab-bar" role="tablist">
@@ -111,7 +111,7 @@ Test framework: mocha (TDD interface).
 | `media/renderer.ts` | Wrap code blocks, inject copy button, attach click handler |
 | `media/editor.ts` | Add `initTabBar()`, `updateTabBar(mode)`, update `switchMode()` |
 | `media/editor.css` | Copy button styles, tab bar styles |
-| `src/editor/MarkscapeEditor.ts` | Add tab bar HTML to `buildHtml()` |
+| `src/editor/Markdown42Editor.ts` | Add tab bar HTML to `buildHtml()` |
 | `test/suite/renderer.test.ts` | New/extended tests for copy button |
 | `test/suite/editor.test.ts` | New/extended tests for tab bar |
 

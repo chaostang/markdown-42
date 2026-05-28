@@ -80,7 +80,7 @@ Currently `markSaved()` is called immediately after `postMessage({ type: 'save' 
 |---|---|
 | `media/editor.css` | Replace `#tab-bar` and `#save-btn` styles; add segmented pill styles; add `@keyframes spin-ring` and spinner pseudo-element |
 | `media/editor.ts` | Add syncing state class on save trigger; add 600ms minimum delay before `markSaved()`; update SVG/markup references |
-| `src/editor/MarkscapeEditor.ts` | Update HTML: add pill wrapper around mode buttons, add icons, replace save button with status indicator markup |
+| `src/editor/Markdown42Editor.ts` | Update HTML: add pill wrapper around mode buttons, add icons, replace save button with status indicator markup |
 
 ## Out of Scope
 

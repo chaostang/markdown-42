@@ -45,7 +45,7 @@ Replace the existing `ctrl+backtick` binding for `markdown42.toggleSource`:
 }
 ```
 
-The `when: "markdown42EditorActive"` clause is retained (context key is set in `MarkscapeEditor.ts` on editor open).
+The `when: "markdown42EditorActive"` clause is retained (context key is set in `Markdown42Editor.ts` on editor open).
 
 **Note:** The webview (`media/editor.ts`) contains an in-webview keyboard handler that listens for `Ctrl+\`` — this is a browser-side handler independent of VS Code keybindings. It must be updated in PR 2 to match the new key (see section 2.4).
 
@@ -226,7 +226,7 @@ let currentConfig: WebviewConfig = {
 
 The existing `applyConfig` function assigns `currentConfig = config` on `configChange` messages — no change needed there; `escapeAction` flows through automatically once added to `WebviewConfig`.
 
-### 2.5 Auto-Save Status Bar (`src/editor/MarkscapeEditor.ts`)
+### 2.5 Auto-Save Status Bar (`src/editor/Markdown42Editor.ts`)
 
 Create a `vscode.StatusBarItem` per editor instance inside `resolveCustomTextEditor`. Show it for 2 seconds after each auto-save flush. Dispose it when the panel closes.
 
@@ -273,7 +273,7 @@ if (config.autoSave && !warned) {
 | `src/settings/config.ts` | 2 | Add `EscapeAction` type, `escapeAction` field to config; update `toWebviewConfig()` |
 | `src/editor/MessageBus.ts` | 2 | Add `escapeAction` to `WebviewConfig` |
 | `src/extension.ts` | 2 | First-run auto-save warning |
-| `src/editor/MarkscapeEditor.ts` | 2 | Status bar item for auto-save confirmation |
+| `src/editor/Markdown42Editor.ts` | 2 | Status bar item for auto-save confirmation |
 | `media/inlineEditor.ts` | 2 | `escapeAction` parameter (default `'commit'`); Escape handler; `aria-label` update |
 | `media/editor.ts` | 2 | Replace `Ctrl+\`` handler with `Ctrl+Shift+M`; pass `escapeAction` to `enterEditMode`; initialise default in `currentConfig` |
 

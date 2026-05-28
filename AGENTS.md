@@ -41,7 +41,7 @@ This is a VS Code extension that replaces the default Markdown editor with a WYS
 ### Extension Host (Node.js) — `src/`
 
 - **`extension.ts`** — Entry point. Registers the custom editor provider, the outline tree view, and all commands. Maintains a single `_activeModel` reference so the save command knows which document to save.
-- **`editor/MarkscapeEditor.ts`** — Implements `vscode.CustomTextEditorProvider`. Builds the webview HTML with a nonce-based CSP, routes typed messages between host and webview via `MessageBus`, propagates external document changes, and manages lifecycle/disposal.
+- **`editor/Markdown42Editor.ts`** — Implements `vscode.CustomTextEditorProvider`. Builds the webview HTML with a nonce-based CSP, routes typed messages between host and webview via `MessageBus`, propagates external document changes, and manages lifecycle/disposal.
 - **`editor/DocumentModel.ts`** — Single source of truth for document content. All writes go through `vscode.WorkspaceEdit` to preserve undo/redo. Tracks a monotonic `version` counter used to discard stale webview messages.
 - **`editor/MessageBus.ts`** — Shared discriminated-union types for host↔webview messages (`HostToWebview`, `WebviewToHost`, `WebviewConfig`). Import this file in both contexts for type-safe messaging.
 - **`outline/OutlineProvider.ts`** — `vscode.TreeDataProvider` for the Document Outline panel. Populated from `HeadingNode[]` sent by the webview.

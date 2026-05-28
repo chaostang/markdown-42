@@ -14,9 +14,9 @@
 
 **Files:**
 - Modify: `test/suite/modeHelpers.test.ts`
-- Modify: `test/suite/markscapeEditor.test.ts`
+- Modify: `test/suite/markdown42Editor.test.ts`
 - Test: `test/suite/modeHelpers.test.ts`
-- Test: `test/suite/markscapeEditor.test.ts`
+- Test: `test/suite/markdown42Editor.test.ts`
 
 - [ ] **Step 1: Add an explicit container-level Preview regression test in `test/suite/modeHelpers.test.ts`**
 
@@ -48,9 +48,9 @@ Open `test/suite/modeHelpers.test.ts` and insert the following test after the ex
 
 This duplicates part of the existing preview test on purpose so the plan explicitly guards the exact user symptom: the whole Source subtree must stay hidden when Preview is active.
 
-- [ ] **Step 2: Add an initial-HTML regression test in `test/suite/markscapeEditor.test.ts`**
+- [ ] **Step 2: Add an initial-HTML regression test in `test/suite/markdown42Editor.test.ts`**
 
-Open `test/suite/markscapeEditor.test.ts` and append the following test after `source editor panel starts hidden in the initial HTML`:
+Open `test/suite/markdown42Editor.test.ts` and append the following test after `source editor panel starts hidden in the initial HTML`:
 
 ```typescript
   test('initial HTML nests the source textarea inside the hidden source editor container', () => {
@@ -80,7 +80,7 @@ Expected: TypeScript completes without errors and updates `out-test/`.
 Run:
 
 ```bash
-npx mocha --ui tdd "out-test/test/suite/modeHelpers.test.js" "out-test/test/suite/markscapeEditor.test.js" --timeout 10000
+npx mocha --ui tdd "out-test/test/suite/modeHelpers.test.js" "out-test/test/suite/markdown42Editor.test.js" --timeout 10000
 ```
 
 Expected: all tests pass, including the new Preview/container visibility checks.
@@ -90,7 +90,7 @@ Expected: all tests pass, including the new Preview/container visibility checks.
 Run:
 
 ```bash
-git add test/suite/modeHelpers.test.ts test/suite/markscapeEditor.test.ts
+git add test/suite/modeHelpers.test.ts test/suite/markdown42Editor.test.ts
 git commit -m "test: add preview source panel visibility regressions"
 ```
 
@@ -213,7 +213,7 @@ Run:
 
 ```bash
 npm run compile:test
-npx mocha --ui tdd "out-test/test/suite/modeHelpers.test.js" "out-test/test/suite/markscapeEditor.test.js" --timeout 10000
+npx mocha --ui tdd "out-test/test/suite/modeHelpers.test.js" "out-test/test/suite/markdown42Editor.test.js" --timeout 10000
 ```
 
 Expected: all targeted tests still pass after the implementation changes.
@@ -236,7 +236,7 @@ git commit -m "fix: keep preview and source root states mutually exclusive"
 - Verify only: `media/modeHelpers.ts`
 - Verify only: `media/editor.ts`
 - Verify only: `test/suite/modeHelpers.test.ts`
-- Verify only: `test/suite/markscapeEditor.test.ts`
+- Verify only: `test/suite/markdown42Editor.test.ts`
 
 - [ ] **Step 1: Run the full unit suite**
 

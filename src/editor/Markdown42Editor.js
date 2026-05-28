@@ -33,12 +33,12 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.MarkscapeEditor = void 0;
+exports.Markdown42Editor = void 0;
 const vscode = __importStar(require("vscode"));
 const crypto = __importStar(require("crypto"));
 const DocumentModel_1 = require("./DocumentModel");
 const config_1 = require("../settings/config");
-class MarkscapeEditor {
+class Markdown42Editor {
     constructor(context, outlineProvider) {
         this.context = context;
         this.outlineProvider = outlineProvider;
@@ -90,7 +90,7 @@ class MarkscapeEditor {
                 }
                 case 'error':
                     // Log webview errors to the extension output, not the user's console
-                    console.error('[Markscape webview error]', msg.message);
+                    console.error('[Markdown42 webview error]', msg.message);
                     break;
             }
         });
@@ -108,22 +108,22 @@ class MarkscapeEditor {
         });
         // Propagate settings changes to webview
         const configChangeDisposable = vscode.workspace.onDidChangeConfiguration(e => {
-            if (e.affectsConfiguration('markscape')) {
+            if (e.affectsConfiguration('markdown42')) {
                 const updated = (0, config_1.getConfig)();
                 send({ type: 'configChange', config: (0, config_1.toWebviewConfig)(updated) });
             }
         });
         // Set context key so keybinding 'when' clause works
-        vscode.commands.executeCommand('setContext', 'markscapeEditorActive', true);
-        vscode.commands.executeCommand('setContext', 'markscapeActive', true);
+        vscode.commands.executeCommand('setContext', 'markdown42EditorActive', true);
+        vscode.commands.executeCommand('setContext', 'markdown42Active', true);
         webviewPanel.onDidDispose(() => {
             messageDisposable.dispose();
             docChangeDisposable.dispose();
             configChangeDisposable.dispose();
             model.dispose();
             this.outlineProvider.clear();
-            vscode.commands.executeCommand('setContext', 'markscapeEditorActive', false);
-            vscode.commands.executeCommand('setContext', 'markscapeActive', false);
+            vscode.commands.executeCommand('setContext', 'markdown42EditorActive', false);
+            vscode.commands.executeCommand('setContext', 'markdown42Active', false);
         });
     }
     /**
@@ -155,7 +155,7 @@ class MarkscapeEditor {
              font-src ${webview.cspSource};
              connect-src 'none';">
   <link rel="stylesheet" href="${cssUri}">
-  <title>Markscape</title>
+  <title>Markdown42</title>
 </head>
 <body>
   <div id="content-wrapper" role="main">
@@ -169,8 +169,8 @@ class MarkscapeEditor {
 </html>`;
     }
 }
-exports.MarkscapeEditor = MarkscapeEditor;
-MarkscapeEditor.viewType = 'markscape.editor';
+exports.Markdown42Editor = Markdown42Editor;
+Markdown42Editor.viewType = 'markdown42.editor';
 /** Validates that a value looks like a webview message (has a string 'type'). */
 function isWebviewMessage(value) {
     return (typeof value === 'object' &&
@@ -191,4 +191,4 @@ function sanitizeHref(href) {
         return null;
     }
 }
-//# sourceMappingURL=MarkscapeEditor.js.map
+//# sourceMappingURL=Markdown42Editor.js.map

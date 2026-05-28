@@ -4,7 +4,7 @@
 
 **Goal:** Replace the hidden save button and plain text mode toggle with a segmented pill toggle (with icons) and an always-visible sync status indicator that animates during saves.
 
-**Architecture:** HTML structure changes in `MarkscapeEditor.ts`; CSS drives all three indicator states (`saved`/`syncing`) via `data-state` attribute; JS manages state transitions with a 700ms minimum spinner duration. No new files. No changes to MessageBus, DocumentModel, or auto-save config.
+**Architecture:** HTML structure changes in `Markdown42Editor.ts`; CSS drives all three indicator states (`saved`/`syncing`) via `data-state` attribute; JS manages state transitions with a 700ms minimum spinner duration. No new files. No changes to MessageBus, DocumentModel, or auto-save config.
 
 **Tech Stack:** TypeScript (extension host + webview), CSS custom properties (VS Code theme vars), esbuild (webview bundle), mocha/chai (unit tests)
 
@@ -14,21 +14,21 @@
 
 | File | Change |
 |---|---|
-| `src/editor/MarkscapeEditor.ts` | Replace tab-bar HTML: add `.mode-toggle` pill wrapper + SVG icons + `#sync-btn` indicator |
-| `test/suite/markscapeEditor.test.ts` | Update HTML assertions for new structure; add sync-btn tests |
+| `src/editor/Markdown42Editor.ts` | Replace tab-bar HTML: add `.mode-toggle` pill wrapper + SVG icons + `#sync-btn` indicator |
+| `test/suite/markdown42Editor.test.ts` | Update HTML assertions for new structure; add sync-btn tests |
 | `media/editor.css` | Replace `#tab-bar button` section + `#save-btn` section with pill + indicator styles + `@keyframes spin-ring` |
 | `media/editor.ts` | Replace `saveBtn`/`markUnsaved`/`markSaved` with `syncBtn`/`markSyncing`/`markSaved`; remove `hasUnsavedChanges` |
 
 ---
 
-## Task 1: Update HTML structure in MarkscapeEditor.ts
+## Task 1: Update HTML structure in Markdown42Editor.ts
 
 **Files:**
-- Modify: `src/editor/MarkscapeEditor.ts:189-192`
+- Modify: `src/editor/Markdown42Editor.ts:189-192`
 
-- [ ] **Step 1: Write failing tests** in `test/suite/markscapeEditor.test.ts`
+- [ ] **Step 1: Write failing tests** in `test/suite/markdown42Editor.test.ts`
 
-  Open `test/suite/markscapeEditor.test.ts`. At the end of the existing `suite('MarkscapeEditor buildHtml tab bar', ...)` block (after the last `test(...)` call, before the closing `}`), add these tests:
+  Open `test/suite/markdown42Editor.test.ts`. At the end of the existing `suite('Markdown42Editor buildHtml tab bar', ...)` block (after the last `test(...)` call, before the closing `}`), add these tests:
 
   ```typescript
     test('mode buttons are wrapped in a .mode-toggle pill container', () => {
@@ -73,14 +73,14 @@
 - [ ] **Step 2: Run tests to confirm they fail**
 
   ```bash
-  npm run compile && npx mocha --ui tdd "out-test/test/suite/markscapeEditor.test.js" --timeout 10000
+  npm run compile && npx mocha --ui tdd "out-test/test/suite/markdown42Editor.test.js" --timeout 10000
   ```
 
   Expected: `AssertionError` on the new tests (sync-btn not found, mode-toggle not found).
 
-- [ ] **Step 3: Update the HTML in MarkscapeEditor.ts**
+- [ ] **Step 3: Update the HTML in Markdown42Editor.ts**
 
-  In `src/editor/MarkscapeEditor.ts`, find and replace the tab-bar block (the 4-line block starting with `<div id="tab-bar"`):
+  In `src/editor/Markdown42Editor.ts`, find and replace the tab-bar block (the 4-line block starting with `<div id="tab-bar"`):
 
   **Find:**
   ```html
@@ -115,7 +115,7 @@
 - [ ] **Step 4: Run tests to confirm they pass**
 
   ```bash
-  npm run compile && npx mocha --ui tdd "out-test/test/suite/markscapeEditor.test.js" --timeout 10000
+  npm run compile && npx mocha --ui tdd "out-test/test/suite/markdown42Editor.test.js" --timeout 10000
   ```
 
   Expected: All tests pass including the 5 new ones.
@@ -123,7 +123,7 @@
 - [ ] **Step 5: Commit**
 
   ```bash
-  git add src/editor/MarkscapeEditor.ts test/suite/markscapeEditor.test.ts
+  git add src/editor/Markdown42Editor.ts test/suite/markdown42Editor.test.ts
   git commit -m "feat: update tab-bar HTML — pill toggle + sync indicator"
   ```
 
